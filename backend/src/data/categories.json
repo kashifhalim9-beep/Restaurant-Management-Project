@@ -1,0 +1,6 @@
+[
+  { "id": "starters", "name": "Starters", "description": "Tandoori and Indo-Chinese small plates" },
+  { "id": "mains", "name": "Main Course", "description": "Curries, biryani and freshly baked breads" },
+  { "id": "desserts", "name": "Desserts", "description": "Traditional Indian sweets and puddings" },
+  { "id": "drinks", "name": "Beverages", "description": "Chai, lassi and refreshing drinks" }
+]

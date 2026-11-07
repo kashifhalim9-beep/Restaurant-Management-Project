@@ -1,0 +1,50 @@
+<section class="kds-page">
+  <header class="kds-heading">
+    <div><p class="eyebrow">BACK OF HOUSE · LIVE</p><h1>Kitchen display</h1><p class="subheading">Keep service moving, one ticket at a time.</p></div>
+    <button class="refresh-button" (click)="refresh()">↻ &nbsp;Refresh tickets</button>
+  </header>
+  @if (error()) { <div class="error-banner" role="alert">{{ error() }}</div> }
+  <div class="board">
+    @for (column of [
+      { key: 'pending', title: 'New orders', subtitle: 'INCOMING', color: 'sand' },
+      { key: 'preparing', title: 'Preparing', subtitle: 'ON THE LINE', color: 'blue' },
+      { key: 'ready', title: 'Ready to serve', subtitle: 'PICKUP', color: 'green' }
+    ]; track column.key) {
+      <section class="kanban-column">
+        <header class="column-heading">
+          <div><span class="column-kicker" [class]="column.color">{{ column.subtitle }}</span><h2>{{ column.title }}</h2></div>
+          <span class="count">{{ inColumn($any(column.key)).length }}</span>
+        </header>
+        <div class="tickets">
+          @for (order of inColumn($any(column.key)); track order.id) {
+            <article class="order-card" [class.overdue]="elapsedMinutes(order) > 20">
+              <header class="order-meta">
+                <div><strong>Table {{ order.tableName }}</strong><span> #{{ order.id.slice(-5) }}</span></div>
+                <span class="timer" [class.late]="elapsedMinutes(order) > 20">◷ {{ elapsedMinutes(order) }} min</span>
+              </header>
+              <p class="order-time">Received {{ order.createdAt | date:'h:mm a' }}</p>
+              <div class="ticket-items">
+                @for (item of order.items; track $index) {
+                  <div class="ticket-line">
+                    <strong>{{ item.quantity }}×</strong><span>{{ item.name }}</span>
+                    @if (item.notes) { <small class="kitchen-note">NOTE · {{ item.notes }}</small> }
+                  </div>
+                }
+              </div>
+              @if (order.notes) { <p class="order-note">{{ order.notes }}</p> }
+              <button class="advance-button" [class.ready-button]="order.status === 'preparing'" [class.serve-button]="order.status === 'ready'" (click)="transition(order)">
+                @switch (order.status) {
+                  @case ('pending') { Start preparing <span>→</span> }
+                  @case ('preparing') { Mark ready <span>→</span> }
+                  @case ('ready') { Mark served <span>✓</span> }
+                }
+              </button>
+            </article>
+          } @empty {
+            <div class="empty-column"><span>✓</span><strong>All caught up</strong><small>New tickets will appear here.</small></div>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</section>

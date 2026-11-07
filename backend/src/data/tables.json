@@ -1,0 +1,46 @@
+[
+  {
+    "id": "table-1",
+    "name": "01",
+    "capacity": 2,
+    "status": "available",
+    "section": "Main room",
+    "assignedTo": ""
+  },
+  {
+    "id": "table-2",
+    "name": "02",
+    "capacity": 2,
+    "status": "available",
+    "section": "Main room",
+    "assignedTo": ""
+  },
+  {
+    "id": "table-3",
+    "name": "03",
+    "capacity": 4,
+    "status": "available",
+    "section": "Main room"
+  },
+  {
+    "id": "table-4",
+    "name": "04",
+    "capacity": 4,
+    "status": "reserved",
+    "section": "Window"
+  },
+  {
+    "id": "table-5",
+    "name": "05",
+    "capacity": 6,
+    "status": "available",
+    "section": "Window"
+  },
+  {
+    "id": "table-6",
+    "name": "06",
+    "capacity": 4,
+    "status": "available",
+    "section": "Patio"
+  }
+]
