@@ -1,123 +1,122 @@
-# Restaurant Management System
+# Spice Junction Restaurant Management
 
-Angular standalone frontend and Express REST API for restaurant service operations. The backend uses MongoDB by default and can use JSON files as a development/test adapter.
+An Angular frontend and Express API for restaurant operations. The backend stores data in MongoDB (including MongoDB Atlas) by default; a JSON-file adapter is available for local development and tests.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/admin-dashboard.png" alt="Admin overview" width="48%">
+  <img src="docs/screenshots/menu-management.png" alt="Menu and category management" width="48%">
+</p>
+<p align="center">
+  <img src="docs/screenshots/point-of-sale.png" alt="Point of sale with menu and order ticket" width="48%">
+  <img src="docs/screenshots/floor-plan.png" alt="Restaurant floor plan and table status" width="48%">
+</p>
+
+## Features
+
+- Role-aware portals for administrators, staff, and customers
+- Point of sale, kitchen display, table assignments, and floor plan
+- Menu and category management with locally stored, credited food photos
+- Customer registration, table reservations, ordering, and order history
+- Invoices, payment records, receipts, and restaurant analytics
+- MongoDB-backed API with JSON storage available for development and tests
+- Indian locale, INR pricing, and configurable GST calculations
 
 ## Requirements
 
-- Node.js 20.19+ (Node.js 22+ recommended)
+- Node.js 20.19 or newer (Node.js 22+ recommended)
 - npm
+- MongoDB Atlas or a local MongoDB instance
 
-## Install
+## Quick start
 
-From the repository root:
+From the repository root, install the frontend and backend dependencies and create your local environment file:
 
 ```powershell
 npm --prefix client install
 npm --prefix server install
-Copy-Item server\.env.example server\.env
+if (-not (Test-Path server\.env)) { Copy-Item server\.env.example server\.env }
 ```
 
-The Angular dependencies and Express/MongoDB dependencies are declared in `client/package.json` and `server/package.json`. Replace the copied environment placeholders with your local MongoDB URI and unique secrets. Backend environment settings are loaded from `server/.env` regardless of the launch directory; the real `.env` is git-ignored. `RMS_DATA_DIR` may be an absolute path or a path relative to `server/`; without it, JSON files use `server/src/data/` when JSON storage is selected.
+Edit `server/.env` and replace the example values with your own MongoDB URI and unique secrets. Never commit or share the real `.env` file.
 
-## Run locally
-
-Start the backend in one terminal from the repository root:
+Open two terminals at the repository root:
 
 ```powershell
 npm run server
 ```
 
-Start the frontend in a second terminal from the repository root:
-
 ```powershell
 npm run client
 ```
 
-Open `http://localhost:4200`. The API listens at `http://localhost:3000/api`; set `PORT` or comma-separated `CORS_ORIGINS` to customize local deployment. If you change the API port or host, update the Angular API base URL in `client/src/app/core/services/api.constants.ts` to match.
+Then open `http://localhost:4200`. The API listens at `http://localhost:3000/api`.
 
-### MongoDB
+## Environment and MongoDB
 
-The backend uses MongoDB by default and connects to `mongodb://127.0.0.1:27017/restaurant_management`. For MongoDB Atlas:
+The backend loads configuration from `server/.env` regardless of the launch directory. The tracked [`server/.env.example`](server/.env.example) contains placeholders only; it is not a working credential file.
 
-1. Create an Atlas cluster and a **database user** (these credentials are separate from your Atlas website login).
-2. In **Network Access**, allow only your development machine's current IP address. Avoid `0.0.0.0/0` except for a brief, deliberate test.
-3. In **Connect → Drivers**, copy the Node.js connection string. Replace its password placeholder with the database user's password; URL-encode special characters in the password.
-4. Put the URI in `server/.env` as `MONGODB_URI`, with the database name in the URI path. The file is git-ignored. Never paste the URI, username, or password into chat or commit them.
+For MongoDB Atlas:
 
-Example format only—replace every placeholder locally; it is not a real connection string:
+1. Create an Atlas cluster and a **database user**. This is separate from your Atlas website account.
+2. In Atlas Network Access, allow only the IP address needed for development.
+3. Copy the Node.js connection string from **Connect → Drivers**. Replace the password placeholder and URL-encode special characters in the password.
+4. Put the URI in `server/.env` as `MONGODB_URI`, including the database name in the URI path.
 
-```env
-MONGODB_URI=mongodb+srv://<db-user>:<url-encoded-password>@<cluster-host>/restaurant_management?retryWrites=true&w=majority
-```
+The frontend talks only to the Express API; the backend is the only service that needs the MongoDB URI. The API URL defaults to `http://localhost:3000/api`. If you change the API host or port, update `client/src/app/core/services/api.constants.ts` and configure `PORT`/`CORS_ORIGINS` as needed.
 
-Optionally set `MONGODB_DB_NAME` to override the database name in the URI. The frontend does not connect to Atlas directly: it continues calling the Express API at `http://localhost:3000/api`, and only the backend receives `MONGODB_URI`.
+MongoDB is the default storage adapter. Set `RMS_STORAGE=json` to explicitly use JSON files during local development; backend tests select JSON storage automatically. `RMS_DATA_DIR` can point to an alternate JSON data directory.
 
-The backend imports the existing categories, menu items, and tables into MongoDB only when those collections are empty. Users, reservations, orders, invoices, payments, and migration records are deliberately not imported automatically. To import all existing JSON collections after confirming the destination and data, set `RMS_MONGODB_IMPORT_JSON=true` for the first MongoDB startup. The import skips any collection that already contains documents.
+On startup, MongoDB imports categories, menu items, and tables only when those collections are empty. Other JSON collections are not imported automatically. To import all JSON collections, set `RMS_MONGODB_IMPORT_JSON=true` for the first startup and confirm the destination database first. Atlas supports the multi-document transactions used by order and billing workflows.
 
-MongoDB transactions are enabled automatically when connected to a replica set or mongos (as with MongoDB Atlas). For local standalone MongoDB, multi-document operations continue to work but cannot be atomic; set `MONGODB_REQUIRE_TRANSACTIONS=true` to make the backend refuse that configuration instead of running without transaction support. The customer, POS, billing, and staff screens continue using the same authenticated REST API; their data is stored by the selected backend adapter.
+## Accounts and security
 
-Set `RMS_STORAGE=json` to explicitly use the legacy JSON-file adapter for local development. The backend test command selects this adapter automatically.
+The first administrator is created once through `http://localhost:4200/setup` using `RMS_INITIAL_ADMIN_SETUP_KEY`. Setup is available only while no active administrator exists. To use setup in local development instead of seeded demo accounts, set `RMS_DISABLE_DEMO_ACCOUNTS=true` before the first server start. If a demo administrator already exists, sign in at `/admin/login`; setup is closed. The setup key is not the admin's login password; administrator passwords are stored as bcrypt hashes in the database and should never be placed in `.env` or source control.
 
-## Initial administrator and accounts
+For production, set:
 
-On the first backend start after upgrading, known legacy demo accounts are disabled, their old passwords are replaced, existing tokens are revoked, and assignments to the seeded waiter are cleared. In local development, the backend provisions five active staff demo accounts once in `server/src/data/users.json`. Demo accounts are never provisioned when `NODE_ENV=production`, even if demo seeding is otherwise enabled. Passwords are bcrypt-hashed, and API responses never include password hashes.
+- `NODE_ENV=production`
+- `MONGODB_URI`
+- `JWT_SECRET` to a unique random value of at least 32 bytes
+- `RMS_INITIAL_ADMIN_SETUP_KEY` to a unique one-time value of 32–256 bytes
+- `RMS_DISABLE_DEMO_ACCOUNTS=true`
 
-### Temporary demo logins
+Demo accounts are for local development only and are not provisioned in production. In development, the seeded staff accounts use the temporary password `RmsDemo!2345`:
 
-All five staff accounts use the temporary password **`RmsDemo!2345`**. These are local/demo credentials only; change or deactivate them before exposing the application beyond a trusted development environment.
+| Role | Demo email |
+|---|---|
+| Admin | `admin@rms.local` |
+| Manager | `manager@rms.local` |
+| Waiter | `waiter@rms.local` |
+| Kitchen Staff | `kitchen@rms.local` |
+| Cashier | `cashier@rms.local` |
 
-| Account type | Staff role | Demo email | Temporary password |
-|---|---|---|---|
-| Admin | Admin | `admin@rms.local` | `RmsDemo!2345` |
-| Staff | Manager | `manager@rms.local` | `RmsDemo!2345` |
-| Staff | Waiter | `waiter@rms.local` | `RmsDemo!2345` |
-| Staff | Kitchen Staff | `kitchen@rms.local` | `RmsDemo!2345` |
-| Staff | Cashier | `cashier@rms.local` | `RmsDemo!2345` |
+Change or deactivate demo credentials before exposing a development environment beyond your trusted machine. Admins can manage staff accounts and reset staff passwords from the Staff Accounts screen.
 
-For deployment, configure a strong JWT secret and the one-time setup key before starting the backend. `JWT_SECRET` must contain at least 32 bytes. Demo logins remain available only in local development.
+## Portals
 
-```powershell
-Set-Location server
-$env:RMS_DISABLE_DEMO_ACCOUNTS = "true"
-$env:RMS_INITIAL_ADMIN_SETUP_KEY = "replace-with-at-least-32-random-characters"
-$env:JWT_SECRET = "replace-with-a-separate-long-random-signing-secret"
-npm run dev
-```
+- Admin: `/admin/login`
+- Staff: `/staff/login`
+- Customer: `/customer/login`
+- Customer registration: `/customer/register`
 
-Open `http://localhost:4200/setup` and enter the setup key, administrator name, email, and a password of at least 12 characters. The setup endpoint works only while no active administrator exists and cannot be used again after setup. Keep both secrets out of source control; use a secret manager in production. Later staff accounts are managed by an Admin from the Users & Staff screen. Passwords are bcrypt-hashed, account changes invalidate existing tokens, and inactive accounts cannot authenticate or access protected APIs. Customers can register at `/customer/register` and sign in at `/customer/login`. Staff sign in at `/staff/login` and select their assigned sub-role; the Admin login is at `/admin/login`. Existing `/login` continues to route to the Staff portal. Each login is authenticated against the stored role, and navigation is redirected to that account's portal.
+## GST and payments
 
-The Customer portal supports menu browsing, table bookings and reservation history, cart checkout, order tracking/history, and customer-owned invoice payment records. Bookings appear in the Admin/Manager Reservations area with the customer's name and selected table. Orders, invoices, payments, and reservations are stored through the selected backend adapter. Payment methods currently create clearly labeled demo records only; no money is transferred.
+The sample business state is Maharashtra (`27`). Configure `RMS_BUSINESS_STATE_CODE` for another Indian state. Menu GST rates are configurable per item; the API calculates CGST/SGST for intra-state sales and IGST for inter-state sales.
 
-### India localization and demo payments
+Payment methods currently create **demo records only**; no money is transferred. The QR code is a non-payable placeholder. Connect a real payment gateway and configure valid business/GST details before accepting payments or issuing production invoices.
 
-The interface is branded as **Spice Junction Restaurant**, uses the Indian English locale (`en-IN`), formats money in INR, and displays dates in Indian Standard Time (`Asia/Kolkata`). The sample menu uses Indian dishes and numeric rupee prices. Menu GST rates are configurable per item at 5%, 12%, 18%, or 28%; the backend calculates CGST + SGST for the restaurant's state and IGST for a different supply state. The default business state code is Maharashtra (`27`); set `RMS_BUSINESS_STATE_CODE` to another valid two-digit Indian state code when configuring the business.
+## Development checks
 
-Cash, UPI, QR code, debit card, credit card, and net banking are currently simulated payment methods. Customer and billing screens label these as demo payments; the QR display is a decorative, non-payable placeholder. A recorded demo payment updates the application's records but **does not transfer money**. The receipt shows fictional Pune contact details and explicitly asks the operator to configure applicable GST registration details before using it as a tax invoice. Configure a real payment gateway and valid business/GST details before accepting payments or issuing production invoices.
-
-Signed-in users can update their own name and email from **My account**. Changing an email requires a valid, unused address. Changing a password requires the current password and a new password of at least 12 characters. Admins can update other accounts, change staff roles, deactivate accounts, and reset staff passwords from **Staff accounts**; admin password resets do not require the staff member's current password. Passwords are bcrypt-hashed, and self-service email/password changes revoke old tokens while issuing a renewed session to the user.
-
-## Useful commands
+Run these commands from the repository root:
 
 ```powershell
-# Angular production build and tests (repository root)
-npm run build
 npm test
-
-# Express tests (repository root)
 npm run test:server
+npm run build
 ```
 
-Angular CLI alternatives (from `client/`): `npx ng serve`, `npx ng build`, and `npx ng test`.
+## Photo credits
 
-## Implemented areas
-
-- Role-aware sign-in, guarded routes, session token interceptor, and server-side authorization
-- Customer portal supports registration, table booking, menu browsing, checkout, order tracking/history, and customer-owned invoice payments; customers cannot access staff or administrative APIs
-- POS menu search/categories, ticket quantities and kitchen notes, tax/service-charge calculation, table assignment, split tender, and payment
-- Kitchen kanban with elapsed ticket timers and persisted status transitions
-- Menu item/category, table, reservation, and staff management screens
-- Billing with invoice/payment history, partial payments, and printable itemized receipts
-- Manager/admin analytics backed by current backend records
-- MongoDB-backed REST CRUD endpoints under `/api`, with request validation, consistent response envelopes, and explicit error responses; JSON-file storage remains selectable for development/tests
-
-The built-in menu and table samples in Angular services are used only when the API cannot be reached; the normal data source is the Express API.
+Menu photos are local thumbnails sourced from Wikimedia Commons. Authors and applicable licenses are listed in [`client/public/assets/menu/photo-credits.html`](client/public/assets/menu/photo-credits.html).
