@@ -14,9 +14,10 @@ From the repository root:
 ```powershell
 npm --prefix client install
 npm --prefix server install
+Copy-Item server\.env.example server\.env
 ```
 
-The Angular dependencies and Express/MongoDB dependencies are declared in `client/package.json` and `server/package.json`. Backend environment settings are loaded from `server/.env` regardless of the launch directory. `RMS_DATA_DIR` may be an absolute path or a path relative to `server/`; without it, JSON files use `server/src/data/` when JSON storage is selected.
+The Angular dependencies and Express/MongoDB dependencies are declared in `client/package.json` and `server/package.json`. Replace the copied environment placeholders with your local MongoDB URI and unique secrets. Backend environment settings are loaded from `server/.env` regardless of the launch directory; the real `.env` is git-ignored. `RMS_DATA_DIR` may be an absolute path or a path relative to `server/`; without it, JSON files use `server/src/data/` when JSON storage is selected.
 
 ## Run locally
 
