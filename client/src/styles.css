@@ -1,0 +1,400 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import 'tailwindcss';
+
+html,body{margin:0;min-height:100%;background:#f8f9f6}
+*,*::before,*::after{box-sizing:border-box}
+
+:root {
+  color-scheme: light;
+  --rms-background: #f5f6f4;
+  --rms-charcoal: #252d2a;
+  --rms-primary: #34745a;
+  --rms-primary-hover: #2b624c;
+  --rms-accent: #e69a52;
+  --rms-card: #ffffff;
+  --rms-text: #303632;
+  --rms-muted: #727a75;
+  --rms-border: #e2e6e2;
+  --rms-shadow: 0 2px 8px rgb(37 45 42 / 5%);
+}
+
+html,
+body {
+  background: var(--rms-background);
+  color: var(--rms-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--rms-accent);
+  outline-offset: 2px;
+}
+
+.app-frame {
+  background: var(--rms-background) !important;
+  color: var(--rms-text) !important;
+}
+
+.topbar {
+  background: var(--rms-charcoal) !important;
+  border-bottom-color: var(--rms-charcoal) !important;
+  box-shadow: 0 2px 8px rgb(37 45 42 / 10%);
+}
+
+.brand,
+.main-nav a,
+.user-name,
+.user-menu button,
+.account-link {
+  color: #f5f7f5 !important;
+}
+
+.brand-light,
+.brand small,
+.user-name small {
+  color: #c5d0ca !important;
+}
+
+.brand-icon {
+  background: var(--rms-primary) !important;
+}
+
+.main-nav a.current {
+  color: #ffffff !important;
+}
+
+.main-nav a.current::after {
+  background: var(--rms-accent) !important;
+}
+
+.user-avatar {
+  background: #394740 !important;
+  color: #ffffff !important;
+}
+
+.app-footer {
+  background: #ffffff !important;
+  border-top-color: var(--rms-border) !important;
+  color: var(--rms-muted) !important;
+}
+
+.route-content {
+  background: var(--rms-background);
+}
+
+.metric-grid article,
+.panel,
+.category-section,
+.items-section,
+.menu-panel,
+.ticket-panel,
+.table-card,
+.add-card,
+.order-card,
+.receipt,
+.assign-modal,
+.editor,
+.split-modal,
+.login-card,
+.welcome,
+.customer-page .panel,
+.reservation-page .panel {
+  background-color: var(--rms-card) !important;
+  border-color: var(--rms-border) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--rms-shadow);
+}
+
+.metric-grid article,
+.category-section,
+.items-section,
+.menu-panel,
+.ticket-panel,
+.panel,
+.welcome {
+  border-radius: 10px !important;
+}
+
+.category-card,
+.menu-card,
+.service-state,
+.search-box,
+.table-select,
+.editor input,
+.editor select,
+.editor textarea,
+.assign-modal input,
+.split-modal input,
+.reservation-row select,
+.search,
+.method select {
+  border-color: var(--rms-border) !important;
+  border-radius: 8px !important;
+}
+
+.menu-card,
+.table-card,
+.metric-grid article,
+.order-card,
+.category-card,
+.user-row,
+.reservation-row {
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.menu-card:hover,
+.table-card:hover,
+.category-card:hover,
+.metric-grid article:hover {
+  border-color: #c7d7ce !important;
+  box-shadow: 0 5px 16px rgb(37 45 42 / 8%);
+}
+
+.heading h1,
+.kds-heading h1,
+.page-heading h1,
+.ticket-heading h2,
+.panel-head h2,
+.panel-heading h2,
+.section-title h2,
+.login-card h1,
+.editor h2,
+.assign-modal h2,
+.split-modal h2,
+.welcome h1 {
+  color: var(--rms-text) !important;
+  letter-spacing: normal !important;
+  font-family: Inter, "Segoe UI", Arial, sans-serif !important;
+  font-weight: 650 !important;
+}
+
+.eyebrow,
+.heading p:not(.eyebrow),
+.subheading,
+.section-title p,
+.panel-head p,
+.panel-heading p,
+.welcome > p:last-child {
+  color: var(--rms-muted) !important;
+}
+
+.primary,
+.primary-button,
+.pay-button,
+.confirm,
+.add-card button,
+.login-card form button,
+.save {
+  background: var(--rms-primary) !important;
+  border-color: var(--rms-primary) !important;
+  border-radius: 8px !important;
+  color: #ffffff !important;
+}
+
+.heading-actions button.primary,
+.heading button.primary {
+  background: var(--rms-primary) !important;
+  border-color: var(--rms-primary) !important;
+  color: #ffffff !important;
+}
+
+.heading-actions button.primary:hover:not(:disabled),
+.heading button.primary:hover:not(:disabled) {
+  background: var(--rms-primary-hover) !important;
+  border-color: var(--rms-primary-hover) !important;
+}
+
+.primary:hover:not(:disabled),
+.primary-button:hover:not(:disabled),
+.pay-button:hover:not(:disabled),
+.confirm:hover:not(:disabled),
+.add-card button:hover:not(:disabled),
+.login-card form button:hover:not(:disabled) {
+  background: var(--rms-primary-hover) !important;
+  border-color: var(--rms-primary-hover) !important;
+}
+
+.secondary,
+.heading button,
+.refresh-button,
+.refresh,
+.secondary-actions button {
+  background: #ffffff !important;
+  border-color: var(--rms-border) !important;
+  border-radius: 8px !important;
+  color: var(--rms-text) !important;
+}
+
+.secondary:hover,
+.heading button:hover,
+.refresh-button:hover,
+.refresh:hover,
+.secondary-actions button:hover:not(:disabled) {
+  background: #f0f4f1 !important;
+  border-color: #c6d6cc !important;
+}
+
+.category-tabs button.active,
+.tabs button.active,
+.categories button.active {
+  background: #e9f1ec !important;
+  color: var(--rms-primary) !important;
+}
+
+.category-tabs button:hover,
+.tabs button:hover,
+.categories button:hover {
+  color: var(--rms-primary) !important;
+}
+
+.table-wrap table th {
+  background: #f5f7f5;
+  color: #59635d !important;
+}
+
+.table-wrap table td {
+  border-bottom-color: #edf0ed !important;
+  color: #4b544e !important;
+}
+
+.table-wrap table tbody tr:hover {
+  background: #f8faf8;
+}
+
+.table-card {
+  border-top-color: var(--rms-primary) !important;
+}
+
+.status-tag,
+.state,
+.availability,
+.ticket-status,
+.invoice-status,
+.status {
+  border-radius: 999px !important;
+}
+
+.legend .available,
+.table-card:not(.occupied):not(.reserved):not(.billed) .status-tag,
+.availability:not(.off),
+.state:not(.inactive),
+.status-tag:not(.occupied):not(.reserved):not(.billed) {
+  background: #e9f2ec !important;
+  color: var(--rms-primary) !important;
+}
+
+.backdrop,
+.modal-backdrop {
+  background: rgb(25 34 29 / 56%) !important;
+  backdrop-filter: blur(2px);
+}
+
+.login-page {
+  background: var(--rms-background) !important;
+}
+
+.login-card {
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgb(37 45 42 / 9%) !important;
+}
+
+.login-card .brand-mark {
+  background: var(--rms-primary) !important;
+}
+
+.login-card label,
+.editor label,
+.assign-modal label,
+.split-modal label {
+  color: #47514b !important;
+}
+
+.login-card input,
+.login-card select,
+.editor input,
+.editor select,
+.editor textarea,
+.assign-modal input,
+.split-modal input,
+.table-select,
+.reservation-row select {
+  background: #ffffff !important;
+  color: var(--rms-text) !important;
+}
+
+.login-card input:focus,
+.login-card select:focus,
+.editor input:focus,
+.editor select:focus,
+.editor textarea:focus,
+.search-box:focus-within,
+.search:focus-within {
+  border-color: var(--rms-primary) !important;
+  box-shadow: 0 0 0 3px rgb(52 116 90 / 12%);
+}
+
+.toast {
+  background: var(--rms-charcoal) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 20px rgb(37 45 42 / 18%);
+}
+
+.customer-page .menu-photo {
+  display: block;
+  width: calc(100% + 32px);
+  height: 148px;
+  object-fit: cover;
+  margin: -16px -16px 14px;
+  border-radius: 8px 8px 0 0;
+}
+
+.photo-credit-link {
+  color: #547a55;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    background: var(--rms-charcoal) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.app-frame:has(> .topbar) > .route-content {
+  background-color: var(--rms-background);
+  background-image: url("/assets/spice-junction-login.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-blend-mode: screen;
+}

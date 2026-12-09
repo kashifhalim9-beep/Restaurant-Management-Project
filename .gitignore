@@ -2,17 +2,20 @@
 
 # Compiled output
 /dist
+/client/dist
+/client/.angular
 /tmp
 /out-tsc
 /bazel-out
 
 # Node
 /node_modules
-/backend/node_modules/
+/client/node_modules/
+/server/node_modules/
 npm-debug.log
 yarn-error.log
 /.env
-/backend/.env
+/server/.env
 
 # IDEs and editors
 .idea/
